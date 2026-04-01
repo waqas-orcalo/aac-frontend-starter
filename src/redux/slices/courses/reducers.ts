@@ -22,7 +22,10 @@ const emptySelectedCoursesReducer = (state: any) => {
   state.selectedCourses = [];
 };
 
-const setCoursesTotalRecordsReducer = (state: any, action: PayloadAction<any>) => {
+const setCoursesTotalRecordsReducer = (
+  state: any,
+  action: PayloadAction<any>,
+) => {
   state.totalRecords = action.payload;
 };
 

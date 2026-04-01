@@ -20,12 +20,20 @@ const PageHeader = ({ title, breadcrumbs, actions }: PageHeaderProps) => (
       <Breadcrumbs>
         {breadcrumbs.map((item, idx) =>
           item.href ? (
-            <Link key={idx} href={item.href} underline="hover" color="inherit" fontSize="0.875rem">
+            <Link
+              key={idx}
+              href={item.href}
+              underline="hover"
+              color="inherit"
+              fontSize="0.875rem"
+            >
               {item.label}
             </Link>
           ) : (
-            <Typography key={idx} color="text.primary" fontSize="0.875rem">{item.label}</Typography>
-          )
+            <Typography key={idx} color="text.primary" fontSize="0.875rem">
+              {item.label}
+            </Typography>
+          ),
         )}
       </Breadcrumbs>
     )}

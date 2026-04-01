@@ -1,7 +1,16 @@
 'use client';
 import {
-  Table, TableBody, TableCell, TableContainer, TableHead,
-  TableRow, Paper, Checkbox, Box, Typography, Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Checkbox,
+  Box,
+  Typography,
+  Skeleton,
   TablePagination,
 } from '@mui/material';
 import { ReactNode } from 'react';
@@ -59,14 +68,23 @@ const CustomTable = ({
               {selectable && (
                 <TableCell padding="checkbox">
                   <Checkbox
-                    indeterminate={selected.length > 0 && selected.length < rows.length}
+                    indeterminate={
+                      selected.length > 0 && selected.length < rows.length
+                    }
                     checked={rows.length > 0 && selected.length === rows.length}
                     onChange={(e) => onSelectAll?.(e.target.checked)}
                   />
                 </TableCell>
               )}
               {columns.map((col) => (
-                <TableCell key={col.id} sx={{ ...styles?.headerCell(), minWidth: col.minWidth, textAlign: col.align || 'left' }}>
+                <TableCell
+                  key={col.id}
+                  sx={{
+                    ...styles?.headerCell(),
+                    minWidth: col.minWidth,
+                    textAlign: col.align || 'left',
+                  }}
+                >
                   {col.label}
                 </TableCell>
               ))}
@@ -76,15 +94,24 @@ const CustomTable = ({
             {loading ? (
               skeletonRows.map((_, idx) => (
                 <TableRow key={idx}>
-                  {selectable && <TableCell><Skeleton variant="rectangular" width={20} height={20} /></TableCell>}
+                  {selectable && (
+                    <TableCell>
+                      <Skeleton variant="rectangular" width={20} height={20} />
+                    </TableCell>
+                  )}
                   {columns.map((col) => (
-                    <TableCell key={col.id}><Skeleton variant="text" /></TableCell>
+                    <TableCell key={col.id}>
+                      <Skeleton variant="text" />
+                    </TableCell>
                   ))}
                 </TableRow>
               ))
             ) : rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={selectable ? columns.length + 1 : columns.length} sx={styles?.emptyCell()}>
+                <TableCell
+                  colSpan={selectable ? columns.length + 1 : columns.length}
+                  sx={styles?.emptyCell()}
+                >
                   <Box>
                     <Typography variant="body2">{emptyMessage}</Typography>
                   </Box>
@@ -95,15 +122,22 @@ const CustomTable = ({
                 const rowId = getRowId(row);
                 const isSelected = selected.includes(rowId);
                 return (
-                  <TableRow key={rowId} sx={styles?.tableRow()} selected={isSelected}>
+                  <TableRow
+                    key={rowId}
+                    sx={styles?.tableRow()}
+                    selected={isSelected}
+                  >
                     {selectable && (
                       <TableCell padding="checkbox">
-                        <Checkbox checked={isSelected} onChange={() => onSelectRow?.(rowId)} />
+                        <Checkbox
+                          checked={isSelected}
+                          onChange={() => onSelectRow?.(rowId)}
+                        />
                       </TableCell>
                     )}
                     {columns.map((col) => (
                       <TableCell key={col.id} align={col.align || 'left'}>
-                        {col.render ? col.render(row) : row[col.id] ?? '-'}
+                        {col.render ? col.render(row) : (row[col.id] ?? '-')}
                       </TableCell>
                     ))}
                   </TableRow>

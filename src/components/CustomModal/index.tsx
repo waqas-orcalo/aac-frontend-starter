@@ -1,7 +1,13 @@
 'use client';
 import {
-  Dialog, DialogTitle, DialogContent, DialogActions,
-  IconButton, Typography, Divider, Box,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  IconButton,
+  Typography,
+  Divider,
+  Box,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { ReactNode } from 'react';
@@ -26,10 +32,20 @@ const CustomModal = ({
   maxWidth = 'sm',
   fullWidth = true,
 }: CustomModalProps) => (
-  <Dialog open={open} onClose={onClose} maxWidth={maxWidth} fullWidth={fullWidth} PaperProps={{ sx: styles?.paper() }}>
+  <Dialog
+    open={open}
+    onClose={onClose}
+    maxWidth={maxWidth}
+    fullWidth={fullWidth}
+    PaperProps={{ sx: styles?.paper() }}
+  >
     <DialogTitle sx={styles?.titleBar()}>
-      <Typography variant="h6" fontWeight={600}>{title}</Typography>
-      <IconButton onClick={onClose} size="small"><CloseIcon fontSize="small" /></IconButton>
+      <Typography variant="h6" fontWeight={600}>
+        {title}
+      </Typography>
+      <IconButton onClick={onClose} size="small">
+        <CloseIcon fontSize="small" />
+      </IconButton>
     </DialogTitle>
     <Divider />
     <DialogContent sx={styles?.content()}>{children}</DialogContent>

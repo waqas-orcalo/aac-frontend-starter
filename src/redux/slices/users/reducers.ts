@@ -22,7 +22,10 @@ const emptySelectedUsersReducer = (state: any) => {
   state.selectedUsers = [];
 };
 
-const setUsersTotalRecordsReducer = (state: any, action: PayloadAction<any>) => {
+const setUsersTotalRecordsReducer = (
+  state: any,
+  action: PayloadAction<any>,
+) => {
   state.totalRecords = action.payload;
 };
 

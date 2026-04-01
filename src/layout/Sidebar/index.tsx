@@ -1,7 +1,15 @@
 'use client';
 import {
-  Drawer, List, ListItem, ListItemButton, ListItemIcon,
-  ListItemText, Toolbar, Box, Typography, Divider,
+  Drawer,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Toolbar,
+  Box,
+  Typography,
+  Divider,
 } from '@mui/material';
 import PeopleIcon from '@mui/icons-material/People';
 import SchoolIcon from '@mui/icons-material/School';
@@ -29,21 +37,33 @@ const Sidebar = ({ open = true }: SidebarProps) => {
       <Toolbar />
       <Box sx={styles?.logoSection()}>
         <Typography sx={styles?.logoText()}>Air Apple Cart</Typography>
-        <Typography variant="caption" color="text.secondary">Starter Project</Typography>
+        <Typography variant="caption" color="text.secondary">
+          Starter Project
+        </Typography>
       </Box>
       <Divider />
       <List sx={{ pt: 1 }}>
         {NAV_ITEMS.map((item) => {
-          const isActive = pathname === item.href || pathname?.startsWith(item.href + '/');
+          const isActive =
+            pathname === item.href || pathname?.startsWith(item.href + '/');
           return (
             <ListItem key={item.href} disablePadding>
               <ListItemButton
                 component={Link}
                 href={item.href}
-                sx={{ ...styles?.navItem(), ...(isActive ? styles?.activeItem() : styles?.inactiveItem()) }}
+                sx={{
+                  ...styles?.navItem(),
+                  ...(isActive ? styles?.activeItem() : styles?.inactiveItem()),
+                }}
               >
                 <ListItemIcon sx={{ minWidth: 36 }}>{item.icon}</ListItemIcon>
-                <ListItemText primary={item.label} primaryTypographyProps={{ fontSize: '0.875rem', fontWeight: isActive ? 600 : 400 }} />
+                <ListItemText
+                  primary={item.label}
+                  primaryTypographyProps={{
+                    fontSize: '0.875rem',
+                    fontWeight: isActive ? 600 : 400,
+                  }}
+                />
               </ListItemButton>
             </ListItem>
           );

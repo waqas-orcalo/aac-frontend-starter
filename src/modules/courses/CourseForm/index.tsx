@@ -6,7 +6,10 @@ import { Box, Button } from '@mui/material';
 import CustomModal from '@/components/CustomModal';
 import { CustomTextField, CustomSelect } from '@/components/FormFields';
 import { courseSchema } from '@/constants/validation';
-import { useCreateCourseMutation, useUpdateCourseMutation } from '@/services/courses';
+import {
+  useCreateCourseMutation,
+  useUpdateCourseMutation,
+} from '@/services/courses';
 import { successSnackbar, errorSnackbar, getErrorMessage } from '@/utils/api';
 import { SUCCESS_MESSAGES } from '@/constants/messages';
 import { Course, CreateCourseDto } from '@/types/modules/courses';
@@ -38,7 +41,14 @@ const CourseForm = ({ open, onClose, editCourse }: CourseFormProps) => {
 
   const { control, handleSubmit, reset } = useForm({
     resolver: yupResolver(courseSchema) as any,
-    defaultValues: { title: '', description: '', price: 0, level: '', status: '', instructor: '' },
+    defaultValues: {
+      title: '',
+      description: '',
+      price: 0,
+      level: '',
+      status: '',
+      instructor: '',
+    },
   });
 
   useEffect(() => {
@@ -52,7 +62,14 @@ const CourseForm = ({ open, onClose, editCourse }: CourseFormProps) => {
         instructor: editCourse.instructor,
       });
     } else {
-      reset({ title: '', description: '', price: 0, level: '', status: '', instructor: '' });
+      reset({
+        title: '',
+        description: '',
+        price: 0,
+        level: '',
+        status: '',
+        instructor: '',
+      });
     }
   }, [editCourse, reset]);
 
@@ -78,20 +95,54 @@ const CourseForm = ({ open, onClose, editCourse }: CourseFormProps) => {
       title={isEdit ? 'Edit Course' : 'Create Course'}
       actions={
         <Box sx={styles?.buttonRow()}>
-          <Button variant="outlined" onClick={onClose}>Cancel</Button>
-          <Button variant="contained" onClick={handleSubmit(onSubmit)} disabled={creating || updating}>
+          <Button variant="outlined" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button
+            variant="contained"
+            onClick={handleSubmit(onSubmit)}
+            disabled={creating || updating}
+          >
             {isEdit ? 'Update' : 'Create'}
           </Button>
         </Box>
       }
     >
-      <Box component="form" sx={styles?.form()} onSubmit={handleSubmit(onSubmit)}>
+      <Box
+        component="form"
+        sx={styles?.form()}
+        onSubmit={handleSubmit(onSubmit)}
+      >
         <CustomTextField name="title" control={control} label="Title" />
-        <CustomTextField name="description" control={control} label="Description" textFieldProps={{ multiline: true, rows: 3 }} />
-        <CustomTextField name="price" control={control} label="Price" textFieldProps={{ type: 'number' }} />
-        <CustomTextField name="instructor" control={control} label="Instructor" />
-        <CustomSelect name="level" control={control} label="Level" options={LEVEL_OPTIONS} />
-        <CustomSelect name="status" control={control} label="Status" options={STATUS_OPTIONS} />
+        <CustomTextField
+          name="description"
+          control={control}
+          label="Description"
+          textFieldProps={{ multiline: true, rows: 3 }}
+        />
+        <CustomTextField
+          name="price"
+          control={control}
+          label="Price"
+          textFieldProps={{ type: 'number' }}
+        />
+        <CustomTextField
+          name="instructor"
+          control={control}
+          label="Instructor"
+        />
+        <CustomSelect
+          name="level"
+          control={control}
+          label="Level"
+          options={LEVEL_OPTIONS}
+        />
+        <CustomSelect
+          name="status"
+          control={control}
+          label="Status"
+          options={STATUS_OPTIONS}
+        />
       </Box>
     </CustomModal>
   );

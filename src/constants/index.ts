@@ -1,6 +1,7 @@
 export const ROUTES = {
   AUTH: {
     LOGIN: '/login',
+    REGISTER: '/register',
   },
   DASHBOARD: '/dashboard',
   USERS: {

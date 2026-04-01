@@ -100,14 +100,23 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
         const product = getActiveProductSession();
 
         if (accessToken && isTokenValidationCheck(accessToken)) {
-          dispatch({ type: 'INITIALIZE', payload: { isAuthenticated: true, user } });
+          dispatch({
+            type: 'INITIALIZE',
+            payload: { isAuthenticated: true, user },
+          });
           dispatch({ type: 'ACTIVE_PRODUCT', payload: { product } });
           appDispatch(setAuthTokens({ accessToken, refreshToken }));
         } else {
-          dispatch({ type: 'INITIALIZE', payload: { isAuthenticated: false, user: null } });
+          dispatch({
+            type: 'INITIALIZE',
+            payload: { isAuthenticated: false, user: null },
+          });
         }
       } catch {
-        dispatch({ type: 'INITIALIZE', payload: { isAuthenticated: false, user: null } });
+        dispatch({
+          type: 'INITIALIZE',
+          payload: { isAuthenticated: false, user: null },
+        });
       }
     };
     initialize();

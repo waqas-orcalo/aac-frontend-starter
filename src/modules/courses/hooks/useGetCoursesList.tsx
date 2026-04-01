@@ -17,7 +17,8 @@ const useGetCoursesList = () => {
   const search = useAppSelector(coursesSearchSelector);
   const totalRecords = useAppSelector(coursesTotalRecordsSelector);
 
-  const [lazyGetCoursesList, { data, isLoading, isFetching }] = useLazyGetCoursesListQuery();
+  const [lazyGetCoursesList, { data, isLoading, isFetching }] =
+    useLazyGetCoursesListQuery();
 
   const getCoursesList = async (currentPage = page) => {
     try {

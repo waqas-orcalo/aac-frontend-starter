@@ -1,1 +1,8 @@
-{}
+{
+  "/nexusai/agents/page": "app/nexusai/agents/page.js",
+  "/nexusai/discover/page": "app/nexusai/discover/page.js",
+  "/nexusai/chat/page": "app/nexusai/chat/page.js",
+  "/(auth)/login/page": "app/(auth)/login/page.js",
+  "/nexusai/marketplace/page": "app/nexusai/marketplace/page.js",
+  "/(auth)/register/page": "app/(auth)/register/page.js"
+}

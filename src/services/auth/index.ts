@@ -10,6 +10,13 @@ const authApi = baseAPI.injectEndpoints({
         body: credentials,
       }),
     }),
+    register: builder.mutation({
+      query: (data) => ({
+        url: API_ENDPOINTS.AUTH.REGISTER,
+        method: 'POST',
+        body: data,
+      }),
+    }),
     getAuthMe: builder.query({
       query: () => API_ENDPOINTS.AUTH.ME,
       providesTags: ['AUTH_ME'],
@@ -17,4 +24,5 @@ const authApi = baseAPI.injectEndpoints({
   }),
 });
 
-export const { useLoginMutation, useGetAuthMeQuery } = authApi;
+export const { useLoginMutation, useRegisterMutation, useGetAuthMeQuery } =
+  authApi;

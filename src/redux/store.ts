@@ -13,7 +13,9 @@ const store = configureStore({
     courses: coursesSlice,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({ serializableCheck: false }).concat(baseAPI.middleware),
+    getDefaultMiddleware({ serializableCheck: false }).concat(
+      baseAPI.middleware,
+    ),
 });
 
 export type AppDispatch = typeof store.dispatch;

@@ -7,12 +7,19 @@ interface CustomButtonProps extends ButtonProps {
   label: string;
 }
 
-const CustomButton = ({ loading = false, label, disabled, ...rest }: CustomButtonProps) => (
+const CustomButton = ({
+  loading = false,
+  label,
+  disabled,
+  ...rest
+}: CustomButtonProps) => (
   <Button
     {...rest}
     disabled={disabled || loading}
     sx={{ ...styles?.button(), ...rest.sx }}
-    startIcon={loading ? <CircularProgress size={16} color="inherit" /> : rest.startIcon}
+    startIcon={
+      loading ? <CircularProgress size={16} color="inherit" /> : rest.startIcon
+    }
   >
     {label}
   </Button>

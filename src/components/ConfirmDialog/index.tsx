@@ -1,7 +1,12 @@
 'use client';
 import {
-  Dialog, DialogTitle, DialogContent, DialogActions,
-  Typography, Button, CircularProgress,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Typography,
+  Button,
+  CircularProgress,
 } from '@mui/material';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { styles } from './styles';
@@ -27,9 +32,17 @@ const ConfirmDialog = ({
   confirmLabel = 'Delete',
   cancelLabel = 'Cancel',
 }: ConfirmDialogProps) => (
-  <Dialog open={open} onClose={onCancel} maxWidth="xs" fullWidth PaperProps={{ sx: styles?.paper() }}>
+  <Dialog
+    open={open}
+    onClose={onCancel}
+    maxWidth="xs"
+    fullWidth
+    PaperProps={{ sx: styles?.paper() }}
+  >
     <DialogTitle sx={styles?.title()}>
-      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
+      <div
+        style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}
+      >
         <WarningAmberIcon sx={styles?.icon()} />
       </div>
       {title}
@@ -38,13 +51,17 @@ const ConfirmDialog = ({
       <Typography sx={styles?.message()}>{message}</Typography>
     </DialogContent>
     <DialogActions sx={styles?.actions()}>
-      <Button variant="outlined" onClick={onCancel} disabled={loading}>{cancelLabel}</Button>
+      <Button variant="outlined" onClick={onCancel} disabled={loading}>
+        {cancelLabel}
+      </Button>
       <Button
         variant="contained"
         color="error"
         onClick={onConfirm}
         disabled={loading}
-        startIcon={loading ? <CircularProgress size={16} color="inherit" /> : undefined}
+        startIcon={
+          loading ? <CircularProgress size={16} color="inherit" /> : undefined
+        }
       >
         {confirmLabel}
       </Button>

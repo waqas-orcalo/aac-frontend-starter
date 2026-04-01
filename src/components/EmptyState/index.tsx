@@ -8,7 +8,10 @@ interface EmptyStateProps {
   description?: string;
 }
 
-const EmptyState = ({ title = 'No Data Found', description = 'There are no records to display.' }: EmptyStateProps) => (
+const EmptyState = ({
+  title = 'No Data Found',
+  description = 'There are no records to display.',
+}: EmptyStateProps) => (
   <Box sx={styles?.wrapper()}>
     <InboxIcon sx={styles?.icon()} />
     <Typography sx={styles?.title()}>{title}</Typography>

@@ -12,7 +12,11 @@ import { IconButton, Tooltip } from '@mui/material';
 import { useDeleteUserMutation } from '@/services/users';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { setPage, setPageLimit } from '@/redux/slices/users/slice';
-import { usersPageSelector, usersPageLimitSelector, usersTotalRecordsSelector } from '@/redux/slices/users/selectors';
+import {
+  usersPageSelector,
+  usersPageLimitSelector,
+  usersTotalRecordsSelector,
+} from '@/redux/slices/users/selectors';
 import useGetUsersList from '../hooks/useGetUsersList';
 import UserForm from '../UserForm';
 import { successSnackbar, errorSnackbar, getErrorMessage } from '@/utils/api';
@@ -32,13 +36,26 @@ const UsersList = () => {
 
   const [formOpen, setFormOpen] = useState(false);
   const [editUser, setEditUser] = useState<User | null>(null);
-  const [deleteConfirm, setDeleteConfirm] = useState<{ open: boolean; id: string | null }>({ open: false, id: null });
+  const [deleteConfirm, setDeleteConfirm] = useState<{
+    open: boolean;
+    id: string | null;
+  }>({ open: false, id: null });
 
-  const handleOpenCreate = () => { setEditUser(null); setFormOpen(true); };
-  const handleOpenEdit = (user: User) => { setEditUser(user); setFormOpen(true); };
-  const handleCloseForm = () => { setFormOpen(false); setEditUser(null); };
+  const handleOpenCreate = () => {
+    setEditUser(null);
+    setFormOpen(true);
+  };
+  const handleOpenEdit = (user: User) => {
+    setEditUser(user);
+    setFormOpen(true);
+  };
+  const handleCloseForm = () => {
+    setFormOpen(false);
+    setEditUser(null);
+  };
 
-  const handleDeleteClick = (id: string) => setDeleteConfirm({ open: true, id });
+  const handleDeleteClick = (id: string) =>
+    setDeleteConfirm({ open: true, id });
   const handleDeleteCancel = () => setDeleteConfirm({ open: false, id: null });
 
   const handleDeleteConfirm = async () => {
@@ -57,20 +74,44 @@ const UsersList = () => {
     { id: 'firstName', label: 'First Name', minWidth: 120 },
     { id: 'lastName', label: 'Last Name', minWidth: 120 },
     { id: 'email', label: 'Email', minWidth: 200 },
-    { id: 'role', label: 'Role', minWidth: 100, render: (row) => <Chip label={row.role} size="small" /> },
     {
-      id: 'status', label: 'Status', minWidth: 100,
-      render: (row) => <Chip label={row.status} size="small" sx={styles?.statusChip(theme, row.status)} />,
+      id: 'role',
+      label: 'Role',
+      minWidth: 100,
+      render: (row) => <Chip label={row.role} size="small" />,
     },
     {
-      id: 'actions', label: 'Actions', minWidth: 100, align: 'center',
+      id: 'status',
+      label: 'Status',
+      minWidth: 100,
+      render: (row) => (
+        <Chip
+          label={row.status}
+          size="small"
+          sx={styles?.statusChip(theme, row.status)}
+        />
+      ),
+    },
+    {
+      id: 'actions',
+      label: 'Actions',
+      minWidth: 100,
+      align: 'center',
       render: (row) => (
         <Box sx={styles?.actionCell()}>
           <Tooltip title="Edit">
-            <IconButton size="small" onClick={() => handleOpenEdit(row)}><EditIcon fontSize="small" /></IconButton>
+            <IconButton size="small" onClick={() => handleOpenEdit(row)}>
+              <EditIcon fontSize="small" />
+            </IconButton>
           </Tooltip>
           <Tooltip title="Delete">
-            <IconButton size="small" color="error" onClick={() => handleDeleteClick(row._id)}><DeleteIcon fontSize="small" /></IconButton>
+            <IconButton
+              size="small"
+              color="error"
+              onClick={() => handleDeleteClick(row._id)}
+            >
+              <DeleteIcon fontSize="small" />
+            </IconButton>
           </Tooltip>
         </Box>
       ),
@@ -81,8 +122,18 @@ const UsersList = () => {
     <Box sx={styles?.wrapper()}>
       <PageHeader
         title="Users"
-        breadcrumbs={[{ label: 'Dashboard', href: '/dashboard' }, { label: 'Users' }]}
-        actions={<CustomButton label="Add User" variant="contained" startIcon={<AddIcon />} onClick={handleOpenCreate} />}
+        breadcrumbs={[
+          { label: 'Dashboard', href: '/dashboard' },
+          { label: 'Users' },
+        ]}
+        actions={
+          <CustomButton
+            label="Add User"
+            variant="contained"
+            startIcon={<AddIcon />}
+            onClick={handleOpenCreate}
+          />
+        }
       />
       <CustomTable
         columns={columns}

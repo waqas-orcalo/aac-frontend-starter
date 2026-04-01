@@ -12,10 +12,11 @@ interface ClientProvidersProps {
 const ClientProviders = ({ children }: ClientProvidersProps) => (
   <ReduxProvider>
     <ThemeRegistry>
-      <SnackbarProvider maxSnack={3} anchorOrigin={{ vertical: 'top', horizontal: 'right' }}>
-        <AuthProvider>
-          {children}
-        </AuthProvider>
+      <SnackbarProvider
+        maxSnack={3}
+        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+      >
+        <AuthProvider>{children}</AuthProvider>
       </SnackbarProvider>
     </ThemeRegistry>
   </ReduxProvider>

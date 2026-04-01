@@ -17,7 +17,8 @@ const useGetUsersList = () => {
   const search = useAppSelector(usersSearchSelector);
   const totalRecords = useAppSelector(usersTotalRecordsSelector);
 
-  const [lazyGetUsersList, { data, isLoading, isFetching }] = useLazyGetUsersListQuery();
+  const [lazyGetUsersList, { data, isLoading, isFetching }] =
+    useLazyGetUsersListQuery();
 
   const getUsersList = async (currentPage = page) => {
     try {

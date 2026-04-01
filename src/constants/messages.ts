@@ -1,5 +1,6 @@
 export const SUCCESS_MESSAGES = {
   LOGIN: 'Logged in successfully.',
+  REGISTER: 'Account created successfully! Welcome to NexusAI.',
   LOGOUT: 'Logged out successfully.',
   USER_CREATED: 'User created successfully.',
   USER_UPDATED: 'User updated successfully.',

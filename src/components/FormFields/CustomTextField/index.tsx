@@ -12,7 +12,12 @@ interface CustomTextFieldProps<T extends FieldValues = FieldValues> {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const CustomTextField = <T extends FieldValues = FieldValues>({ name, control, label, textFieldProps }: CustomTextFieldProps<T>) => (
+const CustomTextField = <T extends FieldValues = FieldValues>({
+  name,
+  control,
+  label,
+  textFieldProps,
+}: CustomTextFieldProps<T>) => (
   <Controller
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     name={name as any}
